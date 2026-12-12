@@ -1,4 +1,4 @@
-// Package mcpserver exposes the six AIDataRead MCP tools over stdio.
+// Package mcpserver exposes the AIDataRead MCP tools over stdio.
 //
 // Every tool uses the official Go MCP SDK low-level ToolHandler, which performs
 // no input validation and returns the CallToolResult as-is. That mirrors the
@@ -28,12 +28,15 @@ const (
 	// ServerName is the MCP serverInfo name shared with the Python product.
 	ServerName = "live-mcp-for-1c"
 
-	ToolValidate   = "validate_1c_query"
-	ToolExecute    = "execute_1c_query"
-	ToolDCSExecute = "execute_dcs_schema"
-	ToolRender     = "render_dcs_schema"
-	ToolPing       = "ping_service"
-	ToolInfo       = "get_service_info"
+	ToolValidate       = "validate_1c_query"
+	ToolExecute        = "execute_1c_query"
+	ToolDCSExecute     = "execute_dcs_schema"
+	ToolRender         = "render_dcs_schema"
+	ToolPing           = "ping_service"
+	ToolInfo           = "get_service_info"
+	ToolReportList     = "list_builtin_reports"
+	ToolReportDescribe = "describe_builtin_report"
+	ToolReportRun      = "run_builtin_report"
 
 	MaxQueryTextChars  = 65536
 	MaxSchemaXMLBytes  = 1048576
@@ -129,6 +132,50 @@ var toolSpecs = []toolSpec{
 		description: "Read AIDataRead version, endpoints, auth, limits, and capabilities.",
 		schema:      objectSchema(map[string]any{}),
 	},
+	{
+		name: ToolReportList,
+		description: "List built-in reports admitted by the trusted AIDataRead " +
+			"configuration/version policy (native DCS and accounting profiles).",
+		schema: objectSchema(map[string]any{}),
+	},
+	{
+		name: ToolReportDescribe,
+		description: "Describe one admitted built-in report: variants, " +
+			"parameters, and typed reference filters from the native DCS.",
+		schema: objectSchema(
+			map[string]any{
+				"report":         reportNameProperty(),
+				"correlation_id": correlationProperty(),
+				"requested_user": requestedUserProperty(),
+			},
+			"report",
+		),
+	},
+	{
+		name: ToolReportRun,
+		description: "Run one admitted built-in report with a required variant, " +
+			"typed parameters and typed reference filters; optionally persist XLSX.",
+		schema: objectSchema(
+			map[string]any{
+				"report":     reportNameProperty(),
+				"variant":    reportVariantProperty(),
+				"parameters": reportParametersProperty(),
+				"filters":    reportFiltersProperty(),
+				"output": map[string]any{
+					"type": "object",
+					"default": map[string]any{
+						"format":    "json",
+						"artifacts": []any{},
+					},
+				},
+				"limits":         limitsProperty(),
+				"correlation_id": correlationProperty(),
+				"requested_user": requestedUserProperty(),
+			},
+			"report",
+			"variant",
+		),
+	},
 }
 
 var toolsByName = func() map[string]toolSpec {
@@ -185,6 +232,42 @@ func parametersProperty() map[string]any {
 		"items":    map[string]any{"type": "object"},
 		"default":  []any{},
 		"maxItems": MaxParameters,
+	}
+}
+
+func reportNameProperty() map[string]any {
+	return map[string]any{
+		"type":      "string",
+		"maxLength": 128,
+		"description": "Report name exactly as returned by list_builtin_reports; " +
+			"the trusted service policy decides admission.",
+	}
+}
+
+func reportVariantProperty() map[string]any {
+	return map[string]any{
+		"type":      "string",
+		"maxLength": 128,
+		"description": "Settings variant exactly as returned by " +
+			"describe_builtin_report.",
+	}
+}
+
+func reportParametersProperty() map[string]any {
+	return map[string]any{
+		"type":     "array",
+		"items":    map[string]any{"type": "object"},
+		"default":  []any{},
+		"maxItems": 4,
+	}
+}
+
+func reportFiltersProperty() map[string]any {
+	return map[string]any{
+		"type":     "array",
+		"items":    map[string]any{"type": "object"},
+		"default":  []any{},
+		"maxItems": 8,
 	}
 }
 
@@ -321,6 +404,8 @@ func callTool(
 		payload, localError = client.Get(ctx, aidata.PingPath)
 	case ToolInfo:
 		payload, localError = client.Get(ctx, aidata.InfoPath)
+	case ToolReportList:
+		payload, localError = client.Get(ctx, aidata.ReportListPath)
 	default:
 		body, err := buildBody(name, arguments)
 		if err != nil {
@@ -336,7 +421,7 @@ func callTool(
 		return localError.Envelope()
 	}
 
-	if name == ToolRender {
+	if name == ToolRender || name == ToolReportRun {
 		envelope, ok := payload.(map[string]any)
 		if !ok {
 			return payload
@@ -360,6 +445,10 @@ func fixedPostPath(name string) (string, bool) {
 		return aidata.DCSExecutePath, true
 	case ToolRender:
 		return aidata.DCSRenderPath, true
+	case ToolReportDescribe:
+		return aidata.ReportDescribePath, true
+	case ToolReportRun:
+		return aidata.ReportExecutePath, true
 	}
 	return "", false
 }
@@ -491,12 +580,21 @@ func validateArgument(
 				)
 			}
 		}
-		// Only query_text/schema_xml must be non-empty. report_id is required
-		// by the render route but an empty string is valid.
-		if (name == "query_text" || name == "schema_xml") && text == "" {
+		// Only query_text/schema_xml/report/variant must be non-empty.
+		// report_id is required by the render route but an empty string is
+		// valid.
+		if (name == "query_text" || name == "schema_xml" ||
+			name == "report" || name == "variant") && text == "" {
 			return invalidArgument(
 				fmt.Sprintf("Argument %s must not be empty.", name),
 				map[string]any{"field": name},
+			)
+		}
+		if maxLength, ok := property["maxLength"].(int); ok &&
+			utf8.RuneCountInString(text) > maxLength {
+			return invalidArgument(
+				fmt.Sprintf("Argument %s exceeds the maximum length.", name),
+				map[string]any{"field": name, "maxLength": maxLength},
 			)
 		}
 		if name == "query_text" && utf8.RuneCountInString(text) > MaxQueryTextChars {
@@ -547,10 +645,10 @@ func validateArgument(
 				}
 			}
 		}
-		if name == "parameters" && len(items) > MaxParameters {
+		if maxItems, ok := property["maxItems"].(int); ok && len(items) > maxItems {
 			return invalidArgument(
 				fmt.Sprintf("Argument %s exceeds the maximum item count.", name),
-				map[string]any{"field": name, "maxItems": MaxParameters},
+				map[string]any{"field": name, "maxItems": maxItems},
 			)
 		}
 	case "object":
@@ -587,6 +685,9 @@ type requestBody struct {
 	SchemaVersion *int        `json:"schemaVersion,omitempty"`
 	Query         *querySpec  `json:"query,omitempty"`
 	Schema        *schemaSpec `json:"schema,omitempty"`
+	Report        *string     `json:"report,omitempty"`
+	Variant       *string     `json:"variant,omitempty"`
+	Filters       *any        `json:"filters,omitempty"`
 	ReportID      *string     `json:"reportId,omitempty"`
 	Parameters    *any        `json:"parameters,omitempty"`
 	Output        *any        `json:"output,omitempty"`
@@ -616,8 +717,62 @@ func buildBody(name string, arguments map[string]any) ([]byte, error) {
 			body.Output = &value
 		}
 		return encodeJSON(body)
+	case ToolReportDescribe:
+		return encodeJSON(buildReportDescribeBody(arguments))
+	case ToolReportRun:
+		return encodeJSON(buildReportRunBody(arguments))
 	}
 	return nil, fmt.Errorf("tool %q has no HTTP body", name)
+}
+
+func buildReportDescribeBody(arguments map[string]any) requestBody {
+	schemaVersion := 1
+	report := arguments["report"].(string)
+	body := requestBody{
+		SchemaVersion: &schemaVersion,
+		Report:        &report,
+	}
+	if value, ok := arguments["correlation_id"]; ok {
+		text := value.(string)
+		body.CorrelationID = &text
+	}
+	if value, ok := arguments["requested_user"]; ok {
+		text := value.(string)
+		body.RequestedUser = &text
+	}
+	return body
+}
+
+func buildReportRunBody(arguments map[string]any) requestBody {
+	schemaVersion := 1
+	report := arguments["report"].(string)
+	variant := arguments["variant"].(string)
+	body := requestBody{
+		SchemaVersion: &schemaVersion,
+		Report:        &report,
+		Variant:       &variant,
+	}
+	if value, ok := arguments["parameters"]; ok {
+		body.Parameters = &value
+	}
+	if value, ok := arguments["filters"]; ok {
+		body.Filters = &value
+	}
+	if value, ok := arguments["output"]; ok {
+		body.Output = &value
+	}
+	if value, ok := arguments["limits"]; ok {
+		body.Limits = &value
+	}
+	if value, ok := arguments["correlation_id"]; ok {
+		text := value.(string)
+		body.CorrelationID = &text
+	}
+	if value, ok := arguments["requested_user"]; ok {
+		text := value.(string)
+		body.RequestedUser = &text
+	}
+	return body
 }
 
 func buildQueryBody(arguments map[string]any) requestBody {

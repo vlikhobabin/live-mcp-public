@@ -1,0 +1,14 @@
+{
+  "correlationId": "quickstart-1",
+  "query": {
+    "language": "1c",
+    "text": "ВЫБРАТЬ РАЗРЕШЕННЫЕ 42 КАК Ответ"
+  },
+  "output": {
+    "format": "json"
+  },
+  "limits": {
+    "maxRows": 100,
+    "maxCells": 1000
+  }
+}

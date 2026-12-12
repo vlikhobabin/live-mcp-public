@@ -27,12 +27,15 @@ import (
 )
 
 const (
-	PingPath          = "/ping/"
-	InfoPath          = "/info/"
-	QueryValidatePath = "/v1/query/validate/"
-	QueryExecutePath  = "/v1/query/execute/"
-	DCSExecutePath    = "/v1/dcs/execute/"
-	DCSRenderPath     = "/v1/dcs/render/"
+	PingPath           = "/ping/"
+	InfoPath           = "/info/"
+	QueryValidatePath  = "/v1/query/validate/"
+	QueryExecutePath   = "/v1/query/execute/"
+	DCSExecutePath     = "/v1/dcs/execute/"
+	DCSRenderPath      = "/v1/dcs/render/"
+	ReportListPath     = "/v1/report/list/"
+	ReportDescribePath = "/v1/report/describe/"
+	ReportExecutePath  = "/v1/report/execute/"
 
 	ServiceName = "ai-data-read"
 )
@@ -82,7 +85,7 @@ func (e *LocalError) Envelope() Envelope {
 	}
 }
 
-// Client is a bounded synchronous client for the six fixed AIDataRead routes.
+// Client is a bounded synchronous client for the fixed AIDataRead routes.
 type Client struct {
 	baseURL    string
 	username   string

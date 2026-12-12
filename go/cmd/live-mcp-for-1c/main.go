@@ -1,6 +1,6 @@
 // Command live-mcp-for-1c runs the standalone AIDataRead MCP server over stdio.
 //
-// It exposes the six contract tools and speaks MCP on stdout while writing
+// It exposes the contract tools and speaks MCP on stdout while writing
 // diagnostics to stderr. Connection settings come from the process
 // environment. It is a stdio child of an MCP client, not a network daemon.
 package main
@@ -18,7 +18,7 @@ import (
 	mcpserver "live-mcp-for-1c/internal/mcp"
 )
 
-const version = "0.2.0"
+const version = "0.4.0"
 
 func main() {
 	settings, err := config.Load(os.Environ())

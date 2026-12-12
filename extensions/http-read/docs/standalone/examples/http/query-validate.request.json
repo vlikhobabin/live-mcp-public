@@ -1,0 +1,28 @@
+{
+  "correlationId": "validate-params-1",
+  "query": {
+    "language": "1c",
+    "text": "ВЫБРАТЬ РАЗРЕШЕННЫЕ\n\t&K КАК ЗначениеЧисла,\n\t&N КАК ЗначениеСтроки"
+  },
+  "parameters": [
+    {
+      "name": "K",
+      "valueType": "number",
+      "value": 2
+    },
+    {
+      "name": "N",
+      "valueType": "string",
+      "value": "пример"
+    }
+  ],
+  "output": {
+    "format": "json"
+  },
+  "limits": {
+    "maxRows": 10,
+    "maxColumns": 10,
+    "maxCells": 100,
+    "maxResponseBytes": 65536
+  }
+}

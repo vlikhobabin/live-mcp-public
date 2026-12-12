@@ -45,4 +45,25 @@
 			<value>true</value>
 		</right>
 	</object>
+	<object>
+		<name>HTTPService.AIR_DataRead.URLTemplate.ListBuiltinReports.Method.GET</name>
+		<right>
+			<name>Use</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>HTTPService.AIR_DataRead.URLTemplate.DescribeBuiltinReport.Method.POST</name>
+		<right>
+			<name>Use</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>HTTPService.AIR_DataRead.URLTemplate.ExecuteBuiltinReport.Method.POST</name>
+		<right>
+			<name>Use</name>
+			<value>true</value>
+		</right>
+	</object>
 </Rights>

@@ -189,6 +189,93 @@
 					</Method>
 				</ChildObjects>
 			</URLTemplate>
+			<URLTemplate uuid="f5f12822-92eb-42d8-856a-dd8749a08fa2">
+				<Properties>
+					<Name>ListBuiltinReports</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Список встроенных отчётов</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>Сводка отчётов и вариантов, допущенных доверенной политикой конфигурации/версии.</Comment>
+					<Template>/v1/report/list/</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="6d62f8a1-0152-404e-a1d7-635100c23115">
+						<Properties>
+							<Name>GET</Name>
+							<Synonym>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>GET</v8:content>
+								</v8:item>
+							</Synonym>
+							<Comment/>
+							<HTTPMethod>GET</HTTPMethod>
+							<Handler>СписокОтчетов</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="aeb482cb-5a33-408c-8578-19e4dd686e0b">
+				<Properties>
+					<Name>DescribeBuiltinReport</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Описание встроенного отчёта</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>Описание допущенного отчёта из штатной схемы: варианты, параметры, типизированные поля отборов.</Comment>
+					<Template>/v1/report/describe/</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="24dfeb26-0318-4471-97e9-08cf2665ee41">
+						<Properties>
+							<Name>POST</Name>
+							<Synonym>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>POST</v8:content>
+								</v8:item>
+							</Synonym>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>ОписатьОтчет</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="df2ba882-b8ce-4f25-8dd3-c3d56b114a3b">
+				<Properties>
+					<Name>ExecuteBuiltinReport</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выполнить встроенный отчёт</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>Read-only запуск допущенного отчёта по штатной схеме и настройкам проверенного варианта.</Comment>
+					<Template>/v1/report/execute/</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="6a92a4a2-b161-4882-89cd-d591c59705be">
+						<Properties>
+							<Name>POST</Name>
+							<Synonym>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>POST</v8:content>
+								</v8:item>
+							</Synonym>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>ВыполнитьВстроенныйОтчет</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
 		</ChildObjects>
 	</HTTPService>
 </MetaDataObject>

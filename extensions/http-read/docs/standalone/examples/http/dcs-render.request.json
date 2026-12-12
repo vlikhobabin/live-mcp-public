@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "correlationId": "neutral-k2-1",
+  "schema": {
+    "format": "DataCompositionSchemaXml",
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<DataCompositionSchema xmlns=\"http://v8.1c.ru/8.1/data-composition-system/schema\" xmlns:dcscor=\"http://v8.1c.ru/8.1/data-composition-system/core\" xmlns:dcsset=\"http://v8.1c.ru/8.1/data-composition-system/settings\" xmlns:v8=\"http://v8.1c.ru/8.1/data/core\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<dataSource>\n\t\t<name>ИсточникДанных1</name>\n\t\t<dataSourceType>Local</dataSourceType>\n\t</dataSource>\n\t<dataSet xsi:type=\"DataSetQuery\">\n\t\t<name>НаборДанных1</name>\n\t\t<field xsi:type=\"DataSetFieldField\">\n\t\t\t<dataPath>Группа</dataPath>\n\t\t\t<field>Группа</field>\n\t\t\t<title xsi:type=\"v8:LocalStringType\">\n\t\t\t\t<v8:item>\n\t\t\t\t\t<v8:lang>ru</v8:lang>\n\t\t\t\t\t<v8:content>Группа</v8:content>\n\t\t\t\t</v8:item>\n\t\t\t</title>\n\t\t</field>\n\t\t<field xsi:type=\"DataSetFieldField\">\n\t\t\t<dataPath>Значение</dataPath>\n\t\t\t<field>Значение</field>\n\t\t\t<title xsi:type=\"v8:LocalStringType\">\n\t\t\t\t<v8:item>\n\t\t\t\t\t<v8:lang>ru</v8:lang>\n\t\t\t\t\t<v8:content>Значение</v8:content>\n\t\t\t\t</v8:item>\n\t\t\t</title>\n\t\t</field>\n\t\t<dataSource>ИсточникДанных1</dataSource>\n\t\t<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ\n\t\"A\" КАК Группа,\n\t10 * &amp;K КАК Значение\nОБЪЕДИНИТЬ ВСЕ\nВЫБРАТЬ\n\t\"A\",\n\t15 * &amp;K\nОБЪЕДИНИТЬ ВСЕ\nВЫБРАТЬ\n\t\"B\",\n\t7 * &amp;K</query>\n\t</dataSet>\n\t<totalField>\n\t\t<dataPath>Значение</dataPath>\n\t\t<expression>Сумма(Значение)</expression>\n\t</totalField>\n\t<parameter>\n\t\t<name>K</name>\n\t\t<title xsi:type=\"v8:LocalStringType\">\n\t\t\t<v8:item>\n\t\t\t\t<v8:lang>ru</v8:lang>\n\t\t\t\t<v8:content>K</v8:content>\n\t\t\t</v8:item>\n\t\t</title>\n\t\t<valueType>\n\t\t\t<v8:Type>xs:decimal</v8:Type>\n\t\t\t<v8:NumberQualifiers>\n\t\t\t\t<v8:Digits>10</v8:Digits>\n\t\t\t\t<v8:FractionDigits>0</v8:FractionDigits>\n\t\t\t\t<v8:AllowedSign>Any</v8:AllowedSign>\n\t\t\t</v8:NumberQualifiers>\n\t\t</valueType>\n\t\t<value xsi:type=\"xs:decimal\">1</value>\n\t\t<useRestriction>true</useRestriction>\n\t</parameter>\n\t<settingsVariant>\n\t\t<dcsset:name>Основной</dcsset:name>\n\t\t<dcsset:presentation xsi:type=\"xs:string\">Основной</dcsset:presentation>\n\t\t<dcsset:settings>\n\t\t\t<dcsset:selection>\n\t\t\t\t<dcsset:item xsi:type=\"dcsset:SelectedItemField\">\n\t\t\t\t\t<dcsset:field>Группа</dcsset:field>\n\t\t\t\t</dcsset:item>\n\t\t\t\t<dcsset:item xsi:type=\"dcsset:SelectedItemField\">\n\t\t\t\t\t<dcsset:field>Значение</dcsset:field>\n\t\t\t\t</dcsset:item>\n\t\t\t</dcsset:selection>\n\t\t\t<dcsset:item xsi:type=\"dcsset:StructureItemGroup\">\n\t\t\t\t<dcsset:groupItems>\n\t\t\t\t\t<dcsset:item xsi:type=\"dcsset:GroupItemField\">\n\t\t\t\t\t\t<dcsset:field>Группа</dcsset:field>\n\t\t\t\t\t\t<dcsset:groupType>Items</dcsset:groupType>\n\t\t\t\t\t\t<dcsset:periodAdditionType>None</dcsset:periodAdditionType>\n\t\t\t\t\t\t<dcsset:periodAdditionBegin xsi:type=\"xs:dateTime\">0001-01-01T00:00:00</dcsset:periodAdditionBegin>\n\t\t\t\t\t\t<dcsset:periodAdditionEnd xsi:type=\"xs:dateTime\">0001-01-01T00:00:00</dcsset:periodAdditionEnd>\n\t\t\t\t\t</dcsset:item>\n\t\t\t\t</dcsset:groupItems>\n\t\t\t\t<dcsset:selection>\n\t\t\t\t\t<dcsset:item xsi:type=\"dcsset:SelectedItemField\">\n\t\t\t\t\t\t<dcsset:field>Группа</dcsset:field>\n\t\t\t\t\t</dcsset:item>\n\t\t\t\t\t<dcsset:item xsi:type=\"dcsset:SelectedItemField\">\n\t\t\t\t\t\t<dcsset:field>Значение</dcsset:field>\n\t\t\t\t\t</dcsset:item>\n\t\t\t\t</dcsset:selection>\n\t\t\t\t<dcsset:item xsi:type=\"dcsset:StructureItemGroup\">\n\t\t\t\t\t<dcsset:selection>\n\t\t\t\t\t\t<dcsset:item xsi:type=\"dcsset:SelectedItemField\">\n\t\t\t\t\t\t\t<dcsset:field>Группа</dcsset:field>\n\t\t\t\t\t\t</dcsset:item>\n\t\t\t\t\t\t<dcsset:item xsi:type=\"dcsset:SelectedItemField\">\n\t\t\t\t\t\t\t<dcsset:field>Значение</dcsset:field>\n\t\t\t\t\t\t</dcsset:item>\n\t\t\t\t\t</dcsset:selection>\n\t\t\t\t</dcsset:item>\n\t\t\t</dcsset:item>\n\t\t</dcsset:settings>\n\t</settingsVariant>\n</DataCompositionSchema>\n"
+  },
+  "parameters": [
+    {
+      "name": "K",
+      "valueType": "number",
+      "value": 2
+    }
+  ],
+  "limits": {
+    "maxRows": 100,
+    "maxColumns": 20,
+    "maxCells": 2000,
+    "maxPreviewRows": 10,
+    "maxArtifactBytes": 5242880,
+    "maxResponseBytes": 4194304
+  },
+  "output": {
+    "format": "json",
+    "artifacts": [
+      "xlsx"
+    ]
+  },
+  "reportId": "neutral-k2"
+}

@@ -1,0 +1,99 @@
+{
+  "success": true,
+  "service": "ai-data-read",
+  "mode": "query-execute",
+  "correlationId": "quickstart-1",
+  "effectiveUser": "read_user",
+  "requestedUser": "",
+  "requestedUserApplied": false,
+  "requestedUserRole": "diagnostic_request_hint",
+  "query": {
+    "language": "1c",
+    "textLength": 32,
+    "canonicalTextLength": 33,
+    "canonicalTextSha256": "<sha256 канонического текста, 64 hex>",
+    "requestedHash": ""
+  },
+  "admission": {
+    "status": "admitted",
+    "language": "1c",
+    "requireAllowedSelectPerPacketSelect": true,
+    "allowedSelectVerified": true,
+    "operatorsChecked": 1,
+    "packetElements": 1,
+    "lockKeywordRejected": false,
+    "canonicalTextUsed": true,
+    "tempTables": [],
+    "tempTablesCreated": [],
+    "resultIndex": 0,
+    "unknownConstructs": "reject"
+  },
+  "parameters": [],
+  "limits": {
+    "maxRows": 100,
+    "maxColumns": 200,
+    "maxCells": 1000,
+    "maxResponseBytes": 4194304,
+    "requested": {
+      "maxRows": 100,
+      "maxCells": 1000
+    },
+    "hardCaps": {
+      "maxRows": 5000,
+      "maxColumns": 200,
+      "maxCells": 200000,
+      "maxResponseBytes": 4194304,
+      "maxRequestBytes": 262144,
+      "maxQueryTextLength": 65536,
+      "maxParameters": 64,
+      "maxDcsRequestBytes": 2097152,
+      "maxDcsSchemaBytes": 1048576,
+      "maxPreviewRows": 20,
+      "maxArtifactBytes": 5242880,
+      "maxDcsResponseBytes": 6291456
+    },
+    "scope": "per_request_response_shape",
+    "serverEnforced": true,
+    "executionTimeoutSupported": false,
+    "timeoutCancelsServerExecution": false
+  },
+  "timings": {
+    "parseMs": 1,
+    "executeMs": 0,
+    "totalMs": 2
+  },
+  "result": {
+    "rowCount": 1,
+    "columnCount": 1,
+    "truncated": false,
+    "resultType": "queryResult",
+    "columns": [
+      {
+        "name": "Ответ",
+        "typeNames": [
+          "Null",
+          "Число"
+        ],
+        "width": 32
+      }
+    ],
+    "rows": [
+      {
+        "Ответ": 42
+      }
+    ]
+  },
+  "rowCount": 1,
+  "truncated": false,
+  "columns": [
+    {
+      "name": "Ответ",
+      "typeNames": [
+        "Null",
+        "Число"
+      ],
+      "width": 32
+    }
+  ],
+  "warnings": []
+}

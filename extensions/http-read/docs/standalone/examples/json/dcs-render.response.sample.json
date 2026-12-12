@@ -1,0 +1,273 @@
+{
+  "success": true,
+  "service": "ai-data-read",
+  "version": "0.4.0",
+  "mode": "dcs-render",
+  "renderStatus": "passed",
+  "schemaVersion": 1,
+  "schemaSource": "universal-v1",
+  "reportId": "neutral-k2",
+  "correlationId": "neutral-k2-1",
+  "effectiveUser": "read_user",
+  "requestedUser": "",
+  "requestedUserApplied": false,
+  "requestedUserRole": "diagnostic_request_hint",
+  "schema": {
+    "datasetName": "НаборДанных1",
+    "sourceName": "ИсточникДанных1",
+    "queryTextSha256": "6006c15f165b3d08439682a6204da9b929fd362d73750343766f6a98600a0d07",
+    "queryTextLength": 133,
+    "parameterNames": [
+      "K"
+    ],
+    "settings": {
+      "structureItems": [
+        {
+          "type": "group",
+          "name": "",
+          "depth": 0
+        },
+        {
+          "type": "group",
+          "name": "",
+          "depth": 1
+        }
+      ],
+      "filterItems": 0,
+      "orderItems": 0,
+      "selectionItems": 2,
+      "dataParameterItems": 0
+    }
+  },
+  "admission": {
+    "status": "admitted",
+    "mode": "dcs",
+    "externalFunctions": false,
+    "referenceFieldsByViewRight": true,
+    "queryParts": [
+      {
+        "path": "НаборыДанных[1].Запрос",
+        "textPreview": "ВЫБРАТЬ РАЗРЕШЕННЫЕ\n\t\"A\" КАК Группа,\n\t10 * &K КАК Значение\n ...",
+        "textLength": 137,
+        "canonicalTextLength": 137,
+        "canonicalTextSha256": "6006c15f165b3d08439682a6204da9b929fd362d73750343766f6a98600a0d07",
+        "operators": 3,
+        "packetElements": 1,
+        "allowedSelectVerified": true,
+        "lockRejected": false,
+        "datasetFilterLength": 0
+      }
+    ],
+    "datasetCount": 1,
+    "linkCount": 0,
+    "sources": [
+      {
+        "name": "ИсточникДанных1",
+        "type": "Local",
+        "connectionString": ""
+      }
+    ]
+  },
+  "parameters": [
+    {
+      "name": "K",
+      "valueType": "number"
+    }
+  ],
+  "limits": {
+    "maxRows": 100,
+    "maxColumns": 20,
+    "maxCells": 2000,
+    "maxPreviewRows": 10,
+    "maxArtifactBytes": 5242880,
+    "maxResponseBytes": 4194304,
+    "requested": {
+      "maxRows": 100,
+      "maxColumns": 20,
+      "maxCells": 2000,
+      "maxPreviewRows": 10,
+      "maxArtifactBytes": 5242880,
+      "maxResponseBytes": 4194304
+    },
+    "hardCaps": {
+      "maxRows": 5000,
+      "maxColumns": 200,
+      "maxCells": 200000,
+      "maxResponseBytes": 4194304,
+      "maxRequestBytes": 262144,
+      "maxQueryTextLength": 65536,
+      "maxParameters": 64,
+      "maxDcsRequestBytes": 2097152,
+      "maxDcsSchemaBytes": 1048576,
+      "maxPreviewRows": 20,
+      "maxArtifactBytes": 5242880,
+      "maxDcsResponseBytes": 6291456
+    },
+    "scope": "per_request_response_shape",
+    "serverEnforced": true,
+    "executionTimeoutSupported": false,
+    "timeoutCancelsServerExecution": false,
+    "fullResultMaterializedBeforeOutputShaping": true,
+    "note": "Конечные ограничения формы ответа; полный результат СКД/materialization может быть больше выданной части."
+  },
+  "timings": {
+    "parseMs": 8,
+    "compileMs": 54,
+    "renderMs": 17,
+    "totalMs": 81
+  },
+  "tableDocument": {
+    "rowCount": 8,
+    "columnCount": 2,
+    "emittedRows": 8,
+    "emittedColumns": 2,
+    "emittedCells": 16,
+    "partialLastRow": false,
+    "truncated": false,
+    "cells": [
+      {
+        "row": 1,
+        "column": 1,
+        "text": "Группа",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "text": "Значение",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "text": "Группа",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "text": "Значение",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 3,
+        "column": 1,
+        "text": "A",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "text": "50",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 4,
+        "column": 1,
+        "text": "A",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 4,
+        "column": 2,
+        "text": "20",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 5,
+        "column": 1,
+        "text": "A",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 5,
+        "column": 2,
+        "text": "30",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 6,
+        "column": 1,
+        "text": "B",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 6,
+        "column": 2,
+        "text": "14",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 7,
+        "column": 1,
+        "text": "B",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 7,
+        "column": 2,
+        "text": "14",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 8,
+        "column": 1,
+        "text": "Итого",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      },
+      {
+        "row": 8,
+        "column": 2,
+        "text": "64",
+        "value": null,
+        "type": "Undefined",
+        "valueAvailable": false
+      }
+    ],
+    "resultType": "tableDocument"
+  },
+  "previewMarkdown": "| C1 | C2 |\n| --- | --- |\n| Группа | Значение |\n| Группа | Значение |\n| A | 50 |\n| A | 20 |\n| A | 30 |\n| B | 14 |\n| B | 14 |\n| Итого | 64 |",
+  "artifacts": [
+    {
+      "format": "xlsx",
+      "fileName": "neutral-k2.xlsx",
+      "sizeBytes": 6696,
+      "sha256": "fTPMPZOszZx7m4MAAruWSuWHgRI6d67eSsyvTqqEHsA=",
+      "sha256Encoding": "base64",
+      "contentBase64": "UEsDBBQABgAIAAAAIQ…<сокращено в примере>"
+    }
+  ],
+  "diagnostics": [],
+  "warnings": [],
+  "fullResultRows": 8
+}

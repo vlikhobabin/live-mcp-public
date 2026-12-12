@@ -1,0 +1,10 @@
+{
+  "success": false,
+  "service": "ai-data-read",
+  "code": "lock_not_allowed",
+  "message": "Конструкция блокировки запрещена в read-only сервисе: ДЛЯ ИЗМЕНЕНИЯ",
+  "details": {
+    "errorClass": "request"
+  },
+  "correlationId": "my-request-1"
+}

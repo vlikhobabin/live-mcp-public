@@ -1,3 +1,5 @@
+> **Live MCP готовится к архивированию.** Для новых установок и обновлений переходите на [Read MCP for 1C](https://github.com/vlikhobabin/read-mcp-public) — [актуальный релиз и инструкция](https://github.com/vlikhobabin/read-mcp-public/releases/latest).
+
 # Live MCP for 1C
 
 `Live MCP for 1C` — самостоятельный read-only MCP-сервер по stdio поверх
